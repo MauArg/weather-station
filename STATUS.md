@@ -17,9 +17,16 @@ Las fechas salieron de los datos de InfluxDB, relevados el 2026-12-20:
 
 **Consecuencia para el nodo V2:** el verano de la caja sigue sin medirse. Los 46,9 °C del suelo y los ~35 °C bajo el árbol no son una máxima de diseño. Se dejó una nota en `diseno_nodo_v2.md` y en `componentes_y_conexiones.md`.
 
-**A confirmar con Mau:** que el 06/12 a la tarde fue la mudanza, y las fechas del viaje, para acotar la caída.
+**Confirmado por Mau:** estuvo de viaje del 17/11 al 03/12, y la caída que muestran los datos cae dentro. La levantó el 06/12 a la tarde.
 
-**Siguiente:** al montar el mástil nuevo, anotar fecha y hora en `calidad_de_datos.md` (fila 5) y comparar los primeros días contra los de antes del 28/11. Es buen momento para el recableado permanente que dejó pendiente el granizo.
+**Pantalla Stevenson nueva:** el rearmado va con una pantalla de persianas comprada armada. Es algo más chica que los platos y debería aguantar mejor el granizo, pero sus instrucciones avisan que puede calentarse por dentro. Eso es error por radiación, no un offset: depende del sol y del viento, y una constante arreglaría el mediodía a costa de la noche. Además los platos actuales nunca midieron la temperatura real, así que el cambio mete un salto en T/HR. **Propuesta: unas semanas de solapamiento con los dos abrigos lado a lado antes de retirar los platos.** El detalle está en `calidad_de_datos.md` → "Cambios de instrumento".
+
+**Preguntas abiertas para Mau (2026-12-20):**
+- Modelo de la pantalla, o el texto de las instrucciones.
+- Si adentro van sólo los sensores, como hoy por el UTP, o también la caja de la electrónica.
+- Si los platos fisurados aguantan el solapamiento, y con qué segundo sensor de aire hacerlo.
+
+**Siguiente:** al montar el mástil nuevo, anotar fecha y hora en `calidad_de_datos.md` (fila 5 y cambio de pantalla) y comparar los primeros días contra los de antes del 28/11. Es buen momento para el recableado permanente que dejó pendiente el granizo.
 
 ## 🛠️ Nodo V2 sobre Heltec Wireless Tracker — diseño tentativo (2026-11-07)
 

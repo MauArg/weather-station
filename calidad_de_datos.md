@@ -54,7 +54,7 @@ Durante el corte la "caída" de 8,5 hPa no fue real. El SHT31 no dio basura, as�
 
 ## 4. Estación en el suelo (2026-11-28 → 2026-12-06 ~15:30)
 
-Hacia fines de noviembre el mástil se terminó doblando y la estación cayó al suelo, sin romperse. Mau estaba de vacaciones y la encontró así al volver. **Todo siguió transmitiendo con normalidad**, así que no hay huecos que lo delaten: los datos se ven sanos.
+Hacia fines de noviembre el mástil se terminó doblando y la estación cayó al suelo, sin romperse. Mau estuvo de viaje del 17/11 al 03/12 y la levantó el 06/12 a la tarde, así que estuvo tres días más en el suelo después de su vuelta. **Todo siguió transmitiendo con normalidad**, así que no hay huecos que lo delaten: los datos se ven sanos.
 
 Qué muestran los datos (relevado el 2026-12-20 sobre InfluxDB, medias de 10 min y horarias):
 
@@ -62,11 +62,11 @@ Qué muestran los datos (relevado el 2026-12-20 sobre InfluxDB, medias de 10 min
 - **La caja se calentó más que nunca respecto del aire.** El máximo diario de caja − aire, que en los días despejados de noviembre andaba en 5–8 °C (incluso con máximas de 32–34 °C), dio 11,4–14,5 °C del 28/11 al 01/12. La caja llegó a **46,9 °C** el 06/12 a las 15:20.
 - **El 28/11 entre las 17 y las 19** la temperatura saltó de a 4–10 °C entre medias de 10 min (36,9 → 30,0 → 34,4 → 26,7 °C), con la presión moviéndose ±1 hPa. Es compatible con una ráfaga o un frente de tormenta, pero no está confirmado que haya sido la caída.
 
-**Conclusión:** la caída fue entre el 28/11 a la mañana y el amanecer del 29/11. El sobrecalentamiento de la caja del 28/11 a la mañana sugiere que el mástil ya venía inclinado. **El inicio se fija en el 2026-11-28 00:00 ART por conservador**: el 27/11 todavía se comporta igual que los días anteriores.
+**Conclusión:** la caída fue entre el 28/11 a la mañana y el amanecer del 29/11, dentro del viaje. El sobrecalentamiento de la caja del 28/11 a la mañana sugiere que el mástil ya venía inclinado. **El inicio se fija en el 2026-11-28 00:00 ART por conservador**: el 27/11 todavía se comporta igual que los días anteriores.
 
 Los extremos de temperatura de esta franja (máxima de 38,4 °C el 06/12, en medias de 10 min) **probablemente estén inflados**: el abrigo estaba al ras del piso y al sol. No se cruzó contra ninguna referencia externa.
 
-### La mudanza (2026-12-06, ~15:30–18:00)
+### La mudanza (2026-12-06, ~15:30–18:00, confirmada por Mau)
 
 Se ve en los datos como una manipulación física:
 
@@ -90,6 +90,24 @@ La temperatura y la humedad de una estación bajo un árbol no son comparables c
 1. Anotar la fecha y hora de la reinstalación (se va a ver como otra manipulación: hueco, salto de RSSI y carga solar en 0).
 2. Mirar los primeros días contra los de antes del 28/11 (caja − aire, firma de luz al amanecer, carga solar) para confirmar que la instalación nueva se comporta como la vieja, o anotar en qué difiere.
 3. Actualizar el snippet de Flux de arriba.
+4. Abrir la entrada del cambio de pantalla en la sección siguiente.
+
+---
+
+## Cambios de instrumento
+
+Un período malo se excluye. Un cambio de instrumento, en cambio, deja datos buenos de los dos lados, pero **no comparables entre sí sin corregir**: la serie da un salto que no es clima. Para análisis de rango amplio importan tanto como las filas de arriba.
+
+### Pantalla Stevenson nueva (pendiente, junto con el mástil nuevo)
+
+Mau va a reemplazar los platos actuales, fisurados por el granizo, por una pantalla Stevenson de persianas que compró armada. Es algo más chica y debería aguantar mucho mejor el granizo. Según sus instrucciones **puede calentarse por dentro**.
+
+- **Ese calentamiento es error por radiación y no un offset fijo.** Es casi nulo de noche y con viento, y máximo al mediodía con sol fuerte y aire calmo. Restar una constante corregiría el mediodía y estropearía la noche.
+- **Los platos actuales tampoco miden la temperatura real.** Su error nunca se midió. Lo único medido es que el aluminio en el mástil la bajó 2,04 °C (`weather-station-station-iot/aprendizajes_y_roadmap.md`). El cambio de abrigo, entonces, mete un salto de tamaño desconocido en T y HR.
+- **Para poder empalmar la serie hace falta un solapamiento:** los dos abrigos lado a lado, con días de sol y nublados, de calma y de viento. Sin eso, la historia anterior y la posterior no se pueden comparar con un error menor que el propio salto.
+- Una corrección por modelo necesita sol y viento medidos. Hoy hay sólo proxies malos (LDR y corriente solar, que depende de la batería) y nada de viento. El nodo V2 trae VEML7700 y viento continuo.
+
+Al instalarla, anotar acá la fecha, el modelo, la altura del sensor y cómo fue el solapamiento.
 
 ---
 
