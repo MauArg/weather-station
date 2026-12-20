@@ -2,7 +2,24 @@
 
 > Actualizar este archivo al final de cada sesión de trabajo relevante. Es el punto de partida para la siguiente conversación — ver política en [`CLAUDE.md`](./CLAUDE.md).
 
-_Última actualización: 2026-11-07_
+_Última actualización: 2026-12-20_
+
+## 🪵 Mástil doblado: la estación estuvo en el suelo y hoy está bajo un árbol (2026-12-20)
+
+> 📄 Nuevo registro de períodos con datos no confiables: [`calidad_de_datos.md`](./calidad_de_datos.md). **Leerlo antes de cualquier análisis con un rango amplio de fechas.** Reúne también las juntas frías, el 28/06 y el granizo, que antes sólo estaban repartidos en este archivo.
+
+Hacia fines de noviembre el mástil de PVC 3/4" se dobló y la estación cayó al suelo, sin romperse. Mau estaba de vacaciones; al volver la levantó y la dejó a la sombra de un árbol. Todo siguió transmitiendo con normalidad. Ya hay un mástil mejor, pero falta mudar la estación.
+
+Las fechas salieron de los datos de InfluxDB, relevados el 2026-12-20:
+- **Caída: entre el 28/11 a la mañana y el amanecer del 29/11.** La firma del LDR entre las 07 y las 08 pasó de ~4–5 kΩ a 1,3–2,4 kΩ desde el 29/11, y se sostuvo hasta la mudanza. El 28/11 la caja ya se calentaba más de lo normal: caja − aire dio 11–14,5 °C, contra 5–8 antes. **El período se marca desde el 2026-11-28 00:00 ART.**
+- **Mudanza bajo el árbol: el 06/12 de ~15:30 a ~18:00.** Hay un hueco sin datos de una hora. Después el RSSI pasa de −81 a −64 dBm, la carga solar queda en 0 una hora con plena luz y la caja baja de 46,9 a 35 °C. Desde el 07/12, caja − aire al mediodía es ~0 °C: sombra.
+- **T, HR, rocío, caja, luz y solar no sirven desde el 28/11 hasta la reinstalación.** La presión en principio sí, pero no se cruzó con la estación de referencia.
+
+**Consecuencia para el nodo V2:** el verano de la caja sigue sin medirse. Los 46,9 °C del suelo y los ~35 °C bajo el árbol no son una máxima de diseño. Se dejó una nota en `diseno_nodo_v2.md` y en `componentes_y_conexiones.md`.
+
+**A confirmar con Mau:** que el 06/12 a la tarde fue la mudanza, y las fechas del viaje, para acotar la caída.
+
+**Siguiente:** al montar el mástil nuevo, anotar fecha y hora en `calidad_de_datos.md` (fila 5) y comparar los primeros días contra los de antes del 28/11. Es buen momento para el recableado permanente que dejó pendiente el granizo.
 
 ## 🛠️ Nodo V2 sobre Heltec Wireless Tracker — diseño tentativo (2026-11-07)
 
@@ -25,7 +42,7 @@ _Última actualización: 2026-11-07_
   - VEML7700 en lugar del LDR; SHT45, BMP390 y SHT40-BD1B.
 - **Datos que no conviene re-derivar:**
   - **CE6260 (LDO de la Heltec):** Iq 6 µA, dropout de 120 mV a 100 mA y de 650 mV a 500 mA. Con TX LoRa regula hasta VBAT ≈ 3,55 V. Con WiFi hace falta ≥ 3,9 V, así que el OTA sólo va con VBAT ≥ 3,8 V. LiFePO4 queda descartada.
-  - **Caja (InfluxDB, desde 2026-04-12, sin verano todavía):**
+  - **Caja (InfluxDB, desde 2026-04-12, sin verano todavía; el de 2026-27 no sirve hasta reinstalar la estación, ver [`calidad_de_datos.md`](./calidad_de_datos.md)):**
     - Máxima creíble de **40,0 °C**, el 27/09.
     - Caja − aire de +4,8 °C (mediana) y +8,4 °C (p90).
     - Mínima de **−7,0 °C**, con 39 días bajo 0 °C. **El corte de carga por frío es obligatorio.**
