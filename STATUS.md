@@ -2,9 +2,23 @@
 
 > Actualizar este archivo al final de cada sesión de trabajo relevante. Es el punto de partida para la siguiente conversación — ver política en [`CLAUDE.md`](./CLAUDE.md).
 
-_Última actualización: 2026-12-20_
+_Última actualización: 2026-12-25_
 
-## 🪵 Mástil doblado: la estación estuvo en el suelo y hoy está bajo un árbol (2026-12-20)
+## 🔌 Recableado y mudanza al mástil nuevo (2026-12-25)
+
+La estación está en el mástil nuevo, con el cableado rehecho. El plan acordado era pantalla Stevenson, cable siliconado de 4×22 AWG con malla textil y GX12-4 en los dos extremos, sin bornera, con los pines `1 GND_A · 2 VCC · 3 SDA · 4 SCL`; falta que Mau confirme que quedó así. No hubo solapamiento con los platos. Anemómetro y pluviómetro quedaban para más adelante. Horas y exclusiones en [`calidad_de_datos.md`](./calidad_de_datos.md), filas 5 a 7.
+
+**Desde las 19:18 ART:** SHT31 y BMP en OK en todas las muestras recibidas (hasta las 20:18), SHT−BMP con mediana de 0,94 °C, dentro de lo habitual.
+
+**A revisar:**
+- ⚠️ **El panel parece desconectado.** A las 19:18, todavía de día, `solar_v` da 3,45 V y la corriente es ~0. Es el mismo valor que en la mesa de trabajo y de noche. El 24/12 a esa hora daba ~11 V y 10 mA.
+- **Humedad en la caja:** ~99,9 % desde al menos el 16/12. Tras abrirla bajó a ~80 % y a las 20:18 ya estaba en 91,6 %. El LDR lee mal de noche desde el 23/12.
+- **Telemetría perdida:** de 0–3 % diario (13 al 22/12) a 8–12 % desde el 23/12, o sea antes del recableado. Tras la mudanza, ~30 % en la primera hora, con RSSI de −72 dBm. Causa sin determinar.
+- **Presión:** cayó 2,6 hPa entre las 19:52 y las 20:14. Ya hubo variaciones así antes y SHT−BMP no se disparó como con el granizo, pero falta compararla con la estación alemana.
+
+## 🪵 Mástil doblado: la estación estuvo en el suelo y bajo un árbol (2026-12-20)
+
+> Cerrado el 2026-12-25 con la mudanza, ver la sección de arriba.
 
 > 📄 Nuevo registro de períodos con datos no confiables: [`calidad_de_datos.md`](./calidad_de_datos.md). **Leerlo antes de cualquier análisis con un rango amplio de fechas.** Reúne también las juntas frías, el 28/06 y el granizo, que antes sólo estaban repartidos en este archivo.
 
