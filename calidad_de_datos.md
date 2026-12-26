@@ -16,7 +16,7 @@ Las horas están en ART (UTC−3, sin horario de verano). Para pasarlas a UTC ha
 | 4 | **2026-11-28 00:00** | 2026-12-06 ~15:30 | T, HR, rocío, caja, luz, solar, lluvia | El mástil se dobló y la estación quedó en el suelo | **Excluir** |
 | 5 | 2026-12-06 ~18:00 | 2026-12-25 17:02 | T, HR, rocío, caja, luz, solar | La estación quedó a la sombra, bajo el árbol | **Excluir** de todo análisis climático |
 | 6 | 2026-12-25 17:02 | 2026-12-25 20:00 | Todos | Recableado y mudanza: huecos, dos muestras adentro de la casa y los sensores aclimatándose | **Excluir** |
-| 7 | 2026-12-23 (tarde-noche) | **abierto** | `photo_kohm` | El LDR marca ~1–4 kΩ de noche, cuando antes daba 9999 | No usar la luz hasta resolverlo |
+| 7 | 2026-12-23 (tarde-noche) | **abierto** | `photo_kohm` | El LDR marca ~0–4 kΩ de noche, cuando antes daba 9999 | No usar la luz hasta resolverlo |
 
 Las filas 4, 5 y 6 se tratan como un solo hueco para temperatura y humedad: **desde el 2026-11-28 00:00 hasta el 2026-12-25 20:00, esos datos no representan el clima del lugar.** La presión de ese período en principio sirve, porque uno o dos metros de altura mueven ~0,1–0,2 hPa, pero no se comparó contra la estación de referencia.
 
@@ -102,7 +102,7 @@ Se excluye hasta las 20:00 por conservador, para que los sensores y el abrigo pi
 
 ## 7. LDR con lectura baja de noche (2026-12-23 → abierto)
 
-Hasta la madrugada del 23/12 el LDR daba 9999 kΩ (oscuridad) en las noches revisadas (desde el 16/12). Desde la noche del 23/12 la mediana nocturna es de ~1–4 kΩ, como si hubiera luz. La caja venía saturada de humedad (`dht11_hum_pct` en 99,9 %), así que la sospecha es una fuga por agua, **sin confirmar**.
+Hasta la madrugada del 23/12 el LDR daba 9999 kΩ (oscuridad) en las noches revisadas (desde el 16/12). Desde la noche del 23/12 la mediana nocturna es de ~1–4 kΩ, como si hubiera luz. La caja venía saturada de humedad (`dht11_hum_pct` en 99,9 %), así que la sospecha es una fuga por agua, **sin confirmar**. El 26/12 se midió el módulo suelto y está sano; al reconectarlo lee 0 kΩ, así que la falla está en el cable, los conectores o la placa. Ver `STATUS.md`.
 
 ---
 

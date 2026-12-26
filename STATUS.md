@@ -12,7 +12,11 @@ La estación está en el mástil nuevo, con el cableado rehecho. Pantalla Steven
 
 **A revisar:**
 - ✅ **Panel: estaba con la polaridad invertida, corregido el 26/12 entre las 09:47 y las 09:52.** El conector JST solar tiene los colores al revés (ver `componentes_y_conexiones.md` → "Placa principal"). Pasó de 3,0 V y −28 mA a 11,6 V y ~290 mA. **Firma para reconocerlo:** `solar_mA` negativa que crece con el sol (−2 mA a las 06 h, −9 a las 07, −16 a las 08, −28 a las 09): el panel descargaba la batería, que llegó a ~3,54 V.
-- **Humedad en la caja:** ~99,9 % desde al menos el 16/12. Tras abrirla bajó a ~80 % y a las 20:26 ya estaba en 92 %. Mau encontró bastante condensación, probablemente agua que entró con la caída del mástil, y tiró los geles de sílice, que estaban empapados. **Falta reponerlos y secar la caja.** El LDR lee mal de noche desde el 23/12.
+- **Humedad en la caja:** ~99,9 % desde al menos el 16/12. Tras abrirla bajó a ~80 % y a las 20:26 ya estaba en 92 %. Mau encontró bastante condensación, probablemente agua que entró con la caída del mástil, y tiró los geles de sílice, que estaban empapados. **Falta reponerlos y secar la caja.** El 26/12 se abrió y bajó a ~46 %; falta ver si se mantiene cerrada.
+- 🔧 **LDR: sesión dedicada pendiente.** Lee mal de noche desde el 23/12 y el dashboard muestra 100 % de luz. El 26/12 Mau midió el módulo en la mesa y está sano (VCC–SIG 10 kΩ fijos, SIG–GND varía con la luz, continuidad OK), aunque tenía una mancha de óxido. Al reconectarlo, desde las ~12:00, el ADC lee ~0 V (`photo_kohm` 0). La falla está del módulo para atrás: cable, JST4, pin 11 del header inter-board o GPIO3. **Primera medición, con el nodo despierto y el módulo conectado:** VCC–GND y SIG–GND en el módulo.
+  - Sin 3,3 V en el módulo: contacto o cable de VCC (o GND_B).
+  - 3,3 V pero SIG en ~0 V: SIG en corto a GND, por cable, JST o placa.
+  - SIG varía con la luz pero el ADC da 0: SIG cortado entre el módulo y GPIO3, o el GPIO dañado.
 - **Telemetría perdida:** de 0–3 % diario (13 al 22/12) a 8–12 % desde el 23/12, antes del recableado. Muy alta durante la tormenta del 25/12, y casi nula de 00 a 08 h del 26/12 con el mismo RSSI (−71 dBm). Entre las 09 y las 10 volvió a ~17 %, pero ahí se estaba trabajando en la caja. Seguir mirando.
 - ✅ **Presión:** cayó 2,6 hPa entre las 19:52 y las 20:14, con la tormenta. Mau la comparó con la estación alemana y coincide.
 
